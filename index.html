@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>PlaySpace — Mini Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-home><span class="brand-mark">✦</span><span>play<span class="brand-accent">space</span></span></a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#games" data-home class="nav-link active">Explore</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <div class="top-right"><span class="online-dot"></span><span>Ready to play</span></div>
+  </header>
+
+  <main>
+    <section id="home-view" class="view active">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LITTLE ARCADE</div>
+          <h1>Take a break.<br><span>Play something</span> great.</h1>
+          <p>Three classic games. A fresh new look. Pick your challenge and make your move.</p>
+          <a class="primary-btn" href="#games">Explore games <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="float-tile tile-rock">✊</div><div class="float-tile tile-puzzle">♟</div>
+          <div class="float-tile tile-letter">A</div><div class="hero-core"><span>✦</span></div>
+          <div class="spark spark-a">✧</div><div class="spark spark-b">✦</div>
+        </div>
+        <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span class="scroll-line"></span><span>01 / 03</span></div>
+      </section>
+
+      <section id="games" class="games-section">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE ARCADE</div><h2>Choose your <span>game.</span></h2></div>
+          <p>What are you in the mood for?</p>
+        </div>
+        <div class="game-grid">
+          <article class="game-card card-coral">
+            <div class="card-top"><span class="game-number">01 / QUICK MATCH</span><span class="card-arrow">↗</span></div>
+            <div class="game-visual rps-visual"><span class="visual-orb orb-coral"></span><span class="hand hand-left">✊</span><span class="hand hand-right">✌️</span><span class="vs-badge">VS</span></div>
+            <div class="card-content"><div class="card-tag">REFLEXES · 1 PLAYER</div><h3>Rock Paper<br>Scissors</h3><p>Outsmart the computer. Can you get a winning streak?</p><button class="text-btn" data-open="rps">Play now <span>→</span></button></div>
+          </article>
+          <article class="game-card card-violet">
+            <div class="card-top"><span class="game-number">02 / PUZZLE</span><span class="card-arrow">↗</span></div>
+            <div class="game-visual hanoi-visual"><span class="hanoi-glow"></span><div class="mini-tower"><i></i><b class="disk disk-3"></b><b class="disk disk-2"></b><b class="disk disk-1"></b></div><div class="mini-tower"><i></i></div><div class="mini-tower"><i></i></div></div>
+            <div class="card-content"><div class="card-tag">STRATEGY · SOLO</div><h3>Tower of<br>Hanoi</h3><p>Move every disk to the final tower. Think ahead.</p><button class="text-btn" data-open="hanoi">Play now <span>→</span></button></div>
+          </article>
+          <article class="game-card card-mint">
+            <div class="card-top"><span class="game-number">03 / WORD GAME</span><span class="card-arrow">↗</span></div>
+            <div class="game-visual hang-visual"><span class="letter-chip chip-one">G</span><span class="letter-chip chip-two">A</span><span class="letter-chip chip-three">M</span><span class="letter-chip chip-four">E</span><span class="hang-spark">✳</span></div>
+            <div class="card-content"><div class="card-tag">WORDPLAY · SOLO</div><h3>Hangman</h3><p>Find the hidden word, one letter at a time. Use your clues.</p><button class="text-btn" data-open="hangman">Play now <span>→</span></button></div>
+          </article>
+        </div>
+      </section>
+      <section id="about" class="about-strip"><span class="about-star">✦</span><div><h3>Small games. Big fun.</h3><p>Made for a quick break, a friendly challenge, or one more round.</p></div><span class="about-label">PLAYSPACE ARCADE</span></section>
+    </section>
+
+    <section id="game-view" class="view game-view">
+      <button class="back-btn" data-home>← <span>Back to all games</span></button>
+      <div class="game-header"><div class="eyebrow" id="game-eyebrow">THE ARCADE</div><h1 id="game-title">Rock Paper Scissors</h1><p id="game-subtitle">Make your move.</p></div>
+
+      <section id="rps-panel" class="game-panel" hidden>
+        <div class="score-row">
+          <div class="score-box"><span>YOU</span><strong id="rps-player-score">0</strong></div>
+          <div class="round-label">ROUND <strong id="rps-round">1</strong></div>
+          <div class="score-box"><span>COMPUTER</span><strong id="rps-computer-score">0</strong></div>
+        </div>
+        <div class="rps-stage">
+          <div class="fighter"><span class="fighter-label">YOU</span><div class="fighter-icon" id="player-pick">?</div></div>
+          <div class="versus">VS</div>
+          <div class="fighter"><span class="fighter-label">COMPUTER</span><div class="fighter-icon" id="computer-pick">?</div></div>
+        </div>
+        <div class="result-message" id="rps-result" aria-live="polite">Choose your move to start!</div>
+        <div class="choice-row">
+          <button class="choice-btn" data-choice="rock"><span>✊</span><b>Rock</b></button>
+          <button class="choice-btn" data-choice="paper"><span>✋</span><b>Paper</b></button>
+          <button class="choice-btn" data-choice="scissors"><span>✌️</span><b>Scissors</b></button>
+        </div>
+        <button class="secondary-btn" id="rps-reset">↻ Reset score</button>
+      </section>
+
+      <section id="hanoi-panel" class="game-panel" hidden>
+        <div class="hanoi-toolbar"><div class="stat-pill">MOVES <strong id="hanoi-moves">0</strong></div><div class="stat-pill">BEST POSSIBLE <strong id="hanoi-best">7</strong></div><label class="level-select">DISKS <select id="hanoi-level"><option value="3">3 disks</option><option value="4" selected>4 disks</option><option value="5">5 disks</option></select></label></div>
+        <p class="game-instruction">Select a tower to pick up its top disk, then select another tower to move it. Larger disks cannot go on smaller ones.</p>
+        <div class="hanoi-board" id="hanoi-board">
+          <div class="tower" data-tower="0"><div class="pole"></div><div class="base"></div><div class="disk-stack"></div><span class="tower-name">A</span></div>
+          <div class="tower" data-tower="1"><div class="pole"></div><div class="base"></div><div class="disk-stack"></div><span class="tower-name">B</span></div>
+          <div class="tower" data-tower="2"><div class="pole"></div><div class="base"></div><div class="disk-stack"></div><span class="tower-name">C</span></div>
+        </div>
+        <div class="game-feedback" id="hanoi-feedback" aria-live="polite">Move all disks from tower A to tower C.</div>
+        <div class="game-actions"><button class="secondary-btn" id="hanoi-reset">↻ Restart puzzle</button></div>
+      </section>
+
+      <section id="hangman-panel" class="game-panel" hidden>
+        <div class="hangman-layout">
+          <div class="hang-drawing"><svg viewBox="0 0 220 230" role="img" aria-label="Hangman drawing"><path class="gallows" d="M28 210 H190 M62 210 V20 H160 V48 M62 48 H94" /><circle id="hm-head" class="body-part" cx="160" cy="68" r="20"/><path id="hm-body" class="body-part" d="M160 88 V145"/><path id="hm-arm1" class="body-part" d="M160 102 L132 126"/><path id="hm-arm2" class="body-part" d="M160 102 L188 126"/><path id="hm-leg1" class="body-part" d="M160 145 L135 180"/><path id="hm-leg2" class="body-part" d="M160 145 L185 180"/></svg></div>
+          <div class="word-side"><div class="word-meta"><span id="hm-category">CATEGORY: EVERYDAY</span><span>MISTAKES <strong id="hm-mistakes">0 / 6</strong></span></div><div id="hm-word" class="word-slots"></div><p id="hm-message" class="hang-message" aria-live="polite">Guess a letter to reveal the word.</p><div id="hm-keyboard" class="keyboard"></div></div>
+        </div>
+        <div class="game-actions"><button class="secondary-btn" id="hm-new">↻ New word</button><span class="hint-text" id="hm-hint">Hint: Something you might use every day.</span></div>
+      </section>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#" data-home><span class="brand-mark">✦</span><span>play<span class="brand-accent">space</span></span></a><span>THREE CLASSICS. ENDLESS REPLAYS.</span><span>© PLAYSPACE</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
